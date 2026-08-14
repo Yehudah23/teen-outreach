@@ -1,0 +1,100 @@
+.resources-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.resources-hero {
+  text-align: center;
+  padding: 32px 20px 10px;
+}
+
+.resources-hero h1 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: clamp(2.1rem, 3vw, 3rem);
+}
+
+.resources-hero p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.resource-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+}
+
+.resource-card.wide {
+  grid-column: span 3;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+
+.resource-card h3 {
+  margin: 0 0 10px;
+  color: #0f172a;
+  font-size: 1.2rem;
+}
+
+.resource-card p {
+  color: #475569;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.resource-card button {
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+  .resource-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .resource-card.wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-card.wide {
+    grid-column: span 1;
+  }
+}

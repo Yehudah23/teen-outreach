@@ -1,0 +1,108 @@
+<section class="register-page">
+  <div class="register-shell">
+    <div class="register-intro">
+      <span class="eyebrow">Join the program</span>
+      <h1>Welcome to Royals &amp; Nobles Teens</h1>
+      <p>
+        Grow in faith, leadership, and purpose with a caring community of young people
+        building confidence and character.
+      </p>
+      <ul class="intro-points">
+        <li>Mentorship and encouragement</li>
+        <li>Faith-based personal growth</li>
+        <li>Leadership and community impact</li>
+      </ul>
+    </div>
+
+    <div class="register-card">
+      <h2>Register your interest</h2>
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm" class="register-form">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">First Name</label>
+            <input type="text" name="firstName" class="form-control" [(ngModel)]="registerData.firstName" required placeholder="First name" title="First name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="lastName" class="form-control" [(ngModel)]="registerData.lastName" required placeholder="Last name" title="Last name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" name="dob" class="form-control" [(ngModel)]="registerData.dob" title="Date of birth">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Gender</label>
+            <select name="gender" class="form-control" [(ngModel)]="registerData.gender" title="Gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Phone</label>
+            <input type="tel" name="phone" class="form-control" [(ngModel)]="registerData.phone" placeholder="Phone number" title="Phone number">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" [(ngModel)]="registerData.email" required placeholder="name@example.com" title="Email address">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Address</label>
+            <input type="text" name="address" class="form-control" [(ngModel)]="registerData.address" placeholder="Home address" title="Address">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">School</label>
+            <input type="text" name="school" class="form-control" [(ngModel)]="registerData.school" placeholder="School name" title="School name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Class / Grade</label>
+            <input type="text" name="classGrade" class="form-control" [(ngModel)]="registerData.classGrade" placeholder="Class or grade" title="Class or grade">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Parent / Guardian Name</label>
+            <input type="text" name="parentName" class="form-control" [(ngModel)]="registerData.parentName" placeholder="Parent or guardian name" title="Parent or guardian name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Parent / Guardian Phone</label>
+            <input type="tel" name="parentPhone" class="form-control" [(ngModel)]="registerData.parentPhone" placeholder="Parent or guardian phone" title="Parent or guardian phone">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Emergency Contact</label>
+            <input type="tel" name="emergencyContact" class="form-control" [(ngModel)]="registerData.emergencyContact" placeholder="Emergency contact" title="Emergency contact">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" [(ngModel)]="registerData.password" required placeholder="Create a password" title="Password">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Role</label>
+            <select name="role" class="form-control" [(ngModel)]="registerData.role" required title="Role">
+              <option value="">Select role</option>
+              <option value="Mentor">Join as a Mentor</option>
+              <option value="Teen">Join as a Teenager or Young Adult</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Interests</label>
+            <textarea name="interests" rows="3" class="form-control" [(ngModel)]="registerData.interests" placeholder="Tell us what you are interested in..." title="Interests"></textarea>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn-submit" [disabled]="!registerForm.form.valid">
+              Submit Application
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

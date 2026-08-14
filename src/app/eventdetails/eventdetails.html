@@ -1,0 +1,176 @@
+<section class="py-5 bg-light min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+    <!-- Back Button -->
+    <a routerLink="/events" class="btn btn-outline-secondary btn-sm mb-4">
+      &larr; Back to All Events
+    </a>
+
+    <!-- IF EVENT FOUND -->
+    @if (event) {
+
+      <!-- Event Info Header Card -->
+      <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white mb-4">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold align-self-start mb-3">
+          Upcoming Program
+        </span>
+
+        <h1 class="display-6 fw-bold text-dark mb-3">{{ event.title }}</h1>
+        <p class="lead text-muted">{{ event.description }}</p>
+
+        <hr class="my-4">
+
+        <!-- Dates & Schedule Info -->
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <span class="d-block text-muted small fw-semibold text-uppercase">📅 Date</span>
+              <strong class="text-dark">{{ event.date }}</strong>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <span class="d-block text-muted small fw-semibold text-uppercase">⏰ Time</span>
+              <strong class="text-dark">{{ event.time }}</strong>
+            </div>
+          </div>
+
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <span class="d-block text-muted small fw-semibold text-uppercase">📍 Venue</span>
+              <strong class="text-dark">{{ event.venue }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form Card -->
+      <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white">
+        
+        @if (!isSubmitted) {
+          <h3 class="fw-bold mb-1">Application Form</h3>
+          <p class="text-muted mb-4">Fill out the details below to register for this program.</p>
+
+          <form (ngSubmit)="onsubmit()" #regForm="ngForm">
+            <div class="row g-3">
+
+              <!-- Teen Full Name -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Teen's Full Name</label>
+                <input 
+                  type="text" 
+                  class="form-control rounded-3" 
+                  name="fullName"
+                  [(ngModel)]="applicant.fullName" 
+                  required 
+                  placeholder="e.g. John Doe">
+              </div>
+
+              <!-- Age -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Age</label>
+                <input 
+                  type="number" 
+                  class="form-control rounded-3" 
+                  name="age"
+                  [(ngModel)]="applicant.age" 
+                  required 
+                  min="10" 
+                  max="19" 
+                  placeholder="13-19">
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email Address</label>
+                <input 
+                  type="email" 
+                  class="form-control rounded-3" 
+                  name="email"
+                  [(ngModel)]="applicant.email" 
+                  required 
+                  placeholder="name@example.com">
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone Number</label>
+                <input 
+                  type="tel" 
+                  class="form-control rounded-3" 
+                  name="phone"
+                  [(ngModel)]="applicant.phone" 
+                  required 
+                  placeholder="+234...">
+              </div>
+
+              <!-- Parent/Guardian Name -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Parent / Guardian Name</label>
+                <input 
+                  type="text" 
+                  class="form-control rounded-3" 
+                  name="guardianName"
+                  [(ngModel)]="applicant.guardianName" 
+                  required 
+                  placeholder="Full name of parent or guardian">
+              </div>
+
+              <!-- Additional Notes -->
+              <div class="col-12">
+                <label class="form-label fw-semibold">Additional Notes / Expectations (Optional)</label>
+                <textarea 
+                  class="form-control rounded-3" 
+                  rows="3" 
+                  name="notes"
+                  [(ngModel)]="applicant.notes"
+                  placeholder="Any dietary needs, medical notes, or questions..."></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="col-12 pt-2">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-lg w-100 rounded-3 fw-bold"
+                  [disabled]="!regForm.form.valid">
+                  Submit Application &rarr;
+                </button>
+              </div>
+
+            </div>
+          </form>
+        } @else {
+          <div class="text-center py-4">
+            <div class="display-4 text-success mb-3">✓</div>
+            <h2 class="fw-bold mb-2">Registration Received!</h2>
+            <div class="row justify-content-center">
+              <div class="col-lg-7">
+                <p class="text-muted mb-0">
+                  Thank you, <strong>{{ applicant.fullName }}</strong>. Your application for 
+                  <strong>{{ event.title }}</strong> has been submitted. Check your email ({{ applicant.email }}) for confirmation details.
+                </p>
+              </div>
+            </div>
+            <a routerLink="/programs" class="btn btn-outline-primary mt-3">Return to Events List</a>
+          </div>
+        }
+
+      </div>
+
+    } @else {
+
+    <!-- IF EVENT ID NOT FOUND -->
+      <div class="card border-0 shadow-sm p-5 text-center rounded-4 bg-white">
+        <h2 class="fw-bold text-danger">Event Not Found</h2>
+        <p class="text-muted">The requested program does not exist or may have been moved.</p>
+        <a routerLink="/events" class="btn btn-primary mx-auto">Browse All Events</a>
+      </div>
+    }
+
+      </div>
+    </div>
+  </div>
+</section>
